@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Diabetic Retinopathy Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+                    fill="currentColor" />
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+            DR Analysis System
+        </div>
+        <div class="nav-links">
+            <span style="color: var(--text-muted); font-size: 0.875rem;">
+                Welcome, <strong>{{ session['user'] }}</strong>
+            </span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-card">
+        <h1 class="title">Retinal Analysis Dashboard</h1>
+
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">
+            Upload a high-quality retinal fundus image for automated diabetic retinopathy screening.
+        </p>
+
+        <!-- Upload Section -->
+        <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form" id="uploadForm">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                style="color: var(--border);">
+                <path
+                    d="M12 16V10M12 10L9.5 12.5M12 10L14.5 12.5M20 13V17.5C20 18.8807 18.8807 20 17.5 20H6.5C5.11929 20 4 18.8807 4 17.5V13M20 11V6.5C20 5.11929 18.8807 4 17.5 4H6.5C5.11929 4 4 5.11929 4 6.5V11"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <input type="file" id="fileInput" name="file" hidden required accept="image/*">
+
+            <div style="text-align: center;">
+                <label for="fileInput" class="file-btn">
+                    Select Fundus Image
+                </label>
+                <div id="file-name" style="margin-top: 0.75rem;">No file selected</div>
+            </div>
+
+            <button type="submit" class="big-btn btn-primary" id="submitBtn" disabled>
+                Run Full Analysis
+            </button>
+        </form>
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p style="font-weight: 500; color: var(--primary);">Analyzing Retinal Patterns...</p>
+        </div>
+
+        <!-- Results Section -->
+        {% if result %}
+        <div class="result-grid">
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='uploads/' + image) }}" class="fundus-img"
+                    alt="Uploaded Retinal Image">
+            </div>
+
+            <div class="info-container">
+                <div class="result-card">
+                    <h3>Diagnosis Status</h3>
+                    <div class="status-value">{{ result }}</div>
+                </div>
+
+                <div class="result-card" style="background: #f1f3f4; border-color: var(--border);">
+                    <h3>Confidence Level</h3>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="status-value" style="font-size: 1.25rem;">{{ confidence }}</span>
+                        <div style="flex: 1;">
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: {{ confidence }}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card"
+                    style="background: white; border-color: var(--warning); border-left-width: 5px;">
+                    <h3 style="color: var(--warning);">Clinical Insight</h3>
+                    <p style="font-size: 0.9375rem; color: var(--text-main); margin-top: 0.5rem;">
+                        {{ explanation }}
+                    </p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">
+                        * This is an automated screening result and should be verified by a certified ophthalmologist.
+                    </p>
+                </div>
+
+                <a href="/prediction" class="btn-outline" style="text-align: center;">New Analysis</a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error" style="margin-top: 2rem; border-left: 5px solid var(--error);">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Medical AI Research | Advanced Diabetic Retinopathy Screening System</p>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const fileName = document.getElementById("file-name");
+        const submitBtn = document.getElementById("submitBtn");
+        const uploadForm = document.getElementById("uploadForm");
+        const loader = document.getElementById("loader");
+
+        fileInput.addEventListener("change", () => {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+                submitBtn.disabled = false;
+            } else {
+                fileName.textContent = "No file selected";
+                submitBtn.disabled = true;
+            }
+        });
+
+        uploadForm.addEventListener("submit", () => {
+            submitBtn.classList.add("hidden");
+            loader.classList.remove("hidden");
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR Detection System | Information Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+                    fill="currentColor" />
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+            DR Detection System
+        </div>
+        <div class="nav-links">
+            <a href="/login" class="btn-outline">Login</a>
+            <a href="/register" class="btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-card">
+            <div
+                style="display: inline-block; padding: 0.5rem 1rem; background: #e8f0fe; color: var(--primary); border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 0.1em;">
+                AI-Powered Ophthalmology
+            </div>
+            <h1>Early Detection of Diabetic Retinopathy</h1>
+            <p>
+                Our advanced Medical AI leverages Deep Learning to analyze retinal fundus images with high precision.
+                Detect complications at early stages to provide timely clinical intervention and prevent vision loss.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="/login" class="btn-primary big-btn">Analyze Fundus Image</a>
+                <a href="#how-it-works" class="btn-outline big-btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <div style="background: white; padding: 5rem 2rem; border-top: 1px solid var(--border);">
+        <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center;"
+            id="how-it-works">
+            <div>
+                <div
+                    style="width: 60px; height: 60px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3 style="margin-bottom: 0.75rem;">1. Image Upload</h3>
+                <p style="color: var(--text-muted); font-size: 0.9375rem;">Upload high-resolution retinal fundus images
+                    directly to our secure cloud portal.</p>
+            </div>
+            <div>
+                <div
+                    style="width: 60px; height: 60px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9.663 17h4.674M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3 style="margin-bottom: 0.75rem;">2. Neural Analysis</h3>
+                <p style="color: var(--text-muted); font-size: 0.9375rem;">Our pre-trained model scans for
+                    microaneurysms, hemorrhages, and hard exudates.</p>
+            </div>
+            <div>
+                <div
+                    style="width: 60px; height: 60px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3 style="margin-bottom: 0.75rem;">3. Instant Report</h3>
+                <p style="color: var(--text-muted); font-size: 0.9375rem;">Receive an immediate screening result with
+                    confidence severity classification.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div
+            style="max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 2rem;">
+            <p>© 2026 Medical AI Project | Advanced Retinal Screening</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="mailto:abhishitole9999@gmail.com">Contact Support</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
